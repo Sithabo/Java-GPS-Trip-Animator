@@ -51,7 +51,7 @@ public class Driver {
         mapViewer.setTileSource(new OsmTileSource.Mapnik());
         mapViewer.setDisplayPosition(new Coordinate(35.211037, -97.438866), 10);
 
-        // Add license attribution manually
+        // Adding licence attribution label
         JLabel attributionLabel = new JLabel("© OpenStreetMap contributors");
         ctrlPanel.add(attributionLabel);
 
@@ -88,13 +88,14 @@ public class Driver {
     }
 
     private static void startAnimation(ArrayList<TripPoint> points, int duration) {
-        int delay = (duration * 1000) / points.size(); // Calculate delay per point
+        int delay = (duration * 1000) / points.size(); // Calculating the delay based on the number of points and the
+                                                       // selected duration
         animationTimer = new Timer(delay, e -> {
             if (animationIndex < points.size()) {
                 TripPoint currentPoint = points.get(animationIndex);
                 Coordinate currentCoord = new Coordinate(currentPoint.getLat(), currentPoint.getLon());
 
-                // Draw the line for the path
+                // Drawing the line for the path followed
                 if (animationIndex > 0) {
                     TripPoint previousPoint = points.get(animationIndex - 1);
                     Coordinate previousCoord = new Coordinate(previousPoint.getLat(), previousPoint.getLon());
@@ -102,10 +103,10 @@ public class Driver {
                     mapViewer.addMapPolygon(new MapPolygonImpl(route));
                 }
 
-                // Remove the previous raccoon head marker
+                // Removing the previous raccoon head marker
                 mapViewer.removeAllMapMarkers();
 
-                // Add the new raccoon head marker
+                // Adding the new raccoon head marker
                 IconMarker currentMarker = new IconMarker(currentCoord, new ImageIcon("raccoon.png").getImage());
                 mapViewer.addMapMarker(currentMarker);
 
