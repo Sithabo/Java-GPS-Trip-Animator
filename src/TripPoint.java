@@ -316,51 +316,20 @@ public class TripPoint {
 		return totalDistance/totalTime;
 	}
 
-	// returns a copy of trip ArrayList
+	// returns a copy of movingtrip ArrayList
 	public static ArrayList<TripPoint> getMovingTrip() {
-		return new ArrayList<>(movingtrip);
+	    // Ensure the collection is initialized
+	    if (movingtrip == null || movingtrip.isEmpty()) {
+	        System.err.println("Error: movingtrip is null or empty. Ensure stop detection is run.");
+	        return new ArrayList<>(); // Return an empty list to avoid NullPointerException
+	    }
+
+	    return new ArrayList<>(movingtrip);
 	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	// Method to determine if a TripPoint is moving
+    public boolean isMoving() {
+        // A point is considered moving if it is part of the movingtrip ArrayList
+        return movingtrip != null && movingtrip.contains(this);
+    }
 }
